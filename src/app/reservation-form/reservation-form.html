@@ -1,0 +1,59 @@
+<app-home></app-home>
+
+<h3 class="mt-5 mb-3">Create a new reservation</h3>
+
+<form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+    <div class="row mb-3">
+        <div class="col">
+            <label for="guestName" class="form-label">Name:</label>
+            <input type="text" id="guestName" formControlName="guestName" class="form-control" required />
+            @if(reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched) {
+                <small class="text-danger">
+                    Name is required.
+                </small>
+            }
+        </div>
+
+        <div class="col">
+            <label for="email" class="form-label">Email:</label>
+            <input id="email" formControlName="email" required type="email" class="form-control"/>
+            @if(reservationForm.get('email')?.invalid && reservationForm.get('email')?.touched) {
+                <small class="text-danger">
+                    Please enter a valid email.
+                </small>
+            }
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <label for="checkInDate" class="form-label">Check-In Date:</label>
+            <input id="checkInDate" formControlName="checkInDate" required type="date" class="form-control"/>
+            @if(reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched) {
+                <small class="text-danger">
+                    Check-In Date is required.
+                </small>
+            } 
+        </div>
+        <div class="col">
+            <label for="checkOutDate" class="form-label">Check-Out Date:</label>
+            <input id="checkOutDate" formControlName="checkOutDate" required type="date" class="form-control"/>
+            @if(reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched) {
+                <small class="text-danger">
+                    Check-Out Date is required.
+                </small>
+            }
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-3">
+            <label for="roomNumber" class="form-label">Room Number</label>
+            <input id="roomNumber" formControlName="roomNumber" type="number" class="form-control"/>
+            @if(reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched) {
+                <small class="text-danger">
+                    Room Number is required.
+                </small>
+            }
+        </div>
+    </div>    
+    <button class="btn btn-primary" type="submit" [disabled]="reservationForm.invalid">Submit Reservation</button>
+</form>
