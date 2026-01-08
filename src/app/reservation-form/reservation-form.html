@@ -16,8 +16,8 @@
 
         <div class="col">
             <label for="email" class="form-label">Email:</label>
-            <input id="email" formControlName="email" required type="email" class="form-control"/>
-            @if(reservationForm.get('email')?.invalid && reservationForm.get('email')?.touched) {
+            <input id="email" formControlName="guestEmail" required type="email" class="form-control"/>
+            @if(reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched) {
                 <small class="text-danger">
                     Please enter a valid email.
                 </small>

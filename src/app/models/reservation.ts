@@ -3,6 +3,6 @@ export interface Reservation {
     guestName: string;
     guestEmail: string;
     roomNumber: number;
-    checkInDate: Date;
-    checkOutDate: Date;
+    checkInDate: string;
+    checkOutDate: string;
 }
